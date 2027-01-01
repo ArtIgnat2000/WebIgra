@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Прыжок — игры</title>
+  <title>Башня — игры</title>
   <link rel="stylesheet" href="shared.css" />
-  <style>:root { --accent: #7dff9b; --accent2: #22c98a; }</style>
+  <style>:root { --accent: #ffd166; --accent2: #ff8a3d; }</style>
 </head>
 <body>
   <div id="wrap">
@@ -18,8 +18,8 @@
     <button id="sound" class="sound" title="Звук">🔊</button>
     <div id="overlay" class="overlay">
       <div class="overlay-inner">
-        <div class="logo">ПРЫЖОК</div>
-        <div id="hint" class="hint">Один тап — прыгнуть через шипы</div>
+        <div class="logo">БАШНЯ</div>
+        <div id="hint" class="hint">Тап — сбросить плиту. Строй башню в небо.</div>
         <div id="final" class="hidden">
           <div class="final-score"><span>СЧЁТ</span><b id="final-score-val">0</b></div>
           <div class="final-best">Рекорд: <b id="final-best-val">0</b></div>
@@ -28,6 +28,6 @@
       </div>
     </div>
   </div>
-  <script type="module" src="jump.js"></script>
+  <script type="module" src="tower.js"></script>
 </body>
 </html>
