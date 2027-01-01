@@ -1,37 +1,86 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WebIgra</title>
-  <style>
-    :root { color-scheme: dark; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: #0f172a;
-      color: #e2e8f0;
-      text-align: center;
-      padding: 24px;
-    }
-    main { max-width: 560px; }
-    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0 0 12px; }
-    p { color: #94a3b8; line-height: 1.6; margin: 0; }
-    code {
-      background: #1e293b;
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: #38bdf8;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Неоновые игры — 4 игры на один тап</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main>
-    <h1>WebIgra</h1>
-    <p>Стартовая страница проекта. Игра появится здесь после добавления кода в <code>index.html</code> или сборки в <code>dist/</code>.</p>
-  </main>
+  <canvas id="bg"></canvas>
+
+  <div class="page">
+    <header class="header">
+      <div class="emblem">✦</div>
+      <h1>НЕОНОВЫЕ <span>ИГРЫ</span></h1>
+      <p>Четыре игры, их промпты и живые превью. Управление — один тап.</p>
+    </header>
+
+    <main class="grid">
+      <article class="card" style="--accent:#6ce6ff;--accent2:#4f7bff">
+        <a class="card-main" href="games/impulse.html">
+          <div class="preview-wrap"><canvas class="preview" data-game="impulse" width="420" height="120"></canvas><span class="tag">РЕАКЦИЯ</span></div>
+          <div class="card-body">
+            <div class="card-head"><h2>Импульс</h2><span class="best">Рекорд: <b data-best="impulse_best">0</b></span></div>
+            <p>Тап — переключить полосу. Уворачивайся от барьеров.</p>
+            <div class="play">ИГРАТЬ <span>→</span></div>
+          </div>
+        </a>
+        <div class="prompt-block">
+          <div class="prompt-head"><span>ПРОМПТ</span><button class="copy-btn" type="button">Копировать</button></div>
+          <p class="prompt-text">Создай браузерную аркаду «Импульс» на HTML5 Canvas без зависимостей: светящийся шар летит по неоновому тоннелю с двумя полосами, один тап или пробел мгновенно переключает полосу; красные барьеры закрывают одну полосу и движутся навстречу, золотые сферы в безопасной полосе дают +3 очка, прохождение барьера +1; скорость растёт со счётом; шлейф, частицы, синтезированные звуки Web Audio, рекорд в localStorage, мгновенный рестарт.</p>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:#7dff9b;--accent2:#22c98a">
+        <a class="card-main" href="games/jump.html">
+          <div class="preview-wrap"><canvas class="preview" data-game="jump" width="420" height="120"></canvas><span class="tag">ТАЙМИНГ</span></div>
+          <div class="card-body">
+            <div class="card-head"><h2>Прыжок</h2><span class="best">Рекорд: <b data-best="jump_best">0</b></span></div>
+            <p>Тап — прыгнуть. Перепрыгивай неоновые шипы.</p>
+            <div class="play">ИГРАТЬ <span>→</span></div>
+          </div>
+        </a>
+        <div class="prompt-block">
+          <div class="prompt-head"><span>ПРОМПТ</span><button class="copy-btn" type="button">Копировать</button></div>
+          <p class="prompt-text">Создай браузерную аркаду «Прыжок» на HTML5 Canvas: герой бежит по неоновой земле с параллакс-горами, один тап заставляет его прыгнуть через шипы; физика прыжка с гравитацией, сжатие при отталкивании и приземлении, пыль и частицы; шипы разной высоты появляются с честным промежутком, скорость и частота растут со счётом; за каждый пройденный шип +1 очко; синтезированные звуки, рекорд в localStorage, мгновенный рестарт.</p>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:#ff8ad4;--accent2:#a86bff">
+        <a class="card-main" href="games/pop.html">
+          <div class="preview-wrap"><canvas class="preview" data-game="pop" width="420" height="120"></canvas><span class="tag">ТОЧНОСТЬ</span></div>
+          <div class="card-body">
+            <div class="card-head"><h2>Лопни!</h2><span class="best">Рекорд: <b data-best="pop_best">0</b></span></div>
+            <p>Лопай пузыри и не трогай красные бомбы.</p>
+            <div class="play">ИГРАТЬ <span>→</span></div>
+          </div>
+        </a>
+        <div class="prompt-block">
+          <div class="prompt-head"><span>ПРОМПТ</span><button class="copy-btn" type="button">Копировать</button></div>
+          <p class="prompt-text">Создай браузерную аркаду «Лопни!» на HTML5 Canvas: цветные стеклянные пузыри всплывают снизу и слегка дрейфуют; клик или тап лопает пузырь (+1 очко, золотой даёт +3) с кольцом, брызгами и звуком; красные пузыри с крестиком — бомбы, попадание по ним завершает игру; со временем пузыри появляются чаще и поднимаются быстрее; мягкий фиолетово-розовый фон, рекорд в localStorage, мгновенный рестарт.</p>
+        </div>
+      </article>
+
+      <article class="card" style="--accent:#b98bff;--accent2:#5b7bff">
+        <a class="card-main" href="games/orbit.html">
+          <div class="preview-wrap"><canvas class="preview" data-game="orbit" width="420" height="120"></canvas><span class="tag">ВРАЩЕНИЕ</span></div>
+          <div class="card-body">
+            <div class="card-head"><h2>Орбита</h2><span class="best">Рекорд: <b data-best="orbit_best">0</b></span></div>
+            <p>Тап — развернуться. Лови свет, избегай шипов.</p>
+            <div class="play">ИГРАТЬ <span>→</span></div>
+          </div>
+        </a>
+        <div class="prompt-block">
+          <div class="prompt-head"><span>ПРОМПТ</span><button class="copy-btn" type="button">Копировать</button></div>
+          <p class="prompt-text">Создай браузерную аркаду «Орбита» на HTML5 Canvas: светящийся шар непрерывно движется по кольцу вокруг сияющего ядра, один тап мгновенно меняет направление вращения; на орбите появляются золотые сферы (+1 очко) и красные шипы (конец игры), новые объекты спавнятся впереди с честным интервалом; угловая скорость растёт со счётом; кометный шлейф, кольца, частицы, синтезированные звуки, рекорд в localStorage, мгновенный рестарт.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer>Работает на компьютере и телефоне · рекорды сохраняются в браузере</footer>
+  </div>
+
+  <script type="module" src="portal.js"></script>
 </body>
 </html>
