@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Орбита — игры</title>
+  <link rel="stylesheet" href="shared.css" />
+  <style>:root { --accent: #b98bff; --accent2: #5b7bff; }</style>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game"></canvas>
+    <a class="back" href="../index.html">← Все игры</a>
+    <div class="hud">
+      <div class="score-box"><span>СЧЁТ</span><b id="score">0</b></div>
+      <div class="best-box"><span>РЕКОРД</span><b id="best">0</b></div>
+    </div>
+    <button id="sound" class="sound" title="Звук">🔊</button>
+    <div id="overlay" class="overlay">
+      <div class="overlay-inner">
+        <div class="logo">ОРБИТА</div>
+        <div id="hint" class="hint">Один тап — развернуться · лови свет, избегай шипов</div>
+        <div id="final" class="hidden">
+          <div class="final-score"><span>СЧЁТ</span><b id="final-score-val">0</b></div>
+          <div class="final-best">Рекорд: <b id="final-best-val">0</b></div>
+        </div>
+        <div id="play" class="play-btn">НАЖМИ, ЧТОБЫ ИГРАТЬ</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="orbit.js"></script>
+</body>
+</html>
