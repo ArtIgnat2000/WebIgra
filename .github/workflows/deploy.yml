@@ -1,0 +1,65 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Prepare Pages artifact
+    runs-on: ubuntu-latest
+    outputs:
+      has_artifact: ${{ steps.detect.outputs.dir != '' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect static site directory
+        id: detect
+        run: |
+          if [ -d dist ]; then
+            dir=dist
+          elif [ -d build ]; then
+            dir=build
+          elif [ -f index.html ]; then
+            dir=.
+          else
+            dir=""
+          fi
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          if [ -z "$dir" ]; then
+            echo "No static site found (index.html, dist/, or build/); skipping deployment."
+          fi
+
+      - name: Configure Pages
+        if: steps.detect.outputs.dir != ''
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.detect.outputs.dir != ''
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.detect.outputs.dir }}
+
+  deploy:
+    name: Deploy
+    needs: build
+    if: needs.build.outputs.has_artifact == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
