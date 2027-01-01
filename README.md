@@ -16,3 +16,8 @@
 ```bash
 python3 -m http.server 8000 --bind 0.0.0.0
 ```
+
+## GitHub Actions
+
+- **CI** (`.github/workflows/ci.yml`) — при пуше в `main`, pull request и ручном запуске: устанавливает зависимости (если есть `package.json`), запускает тесты и сборку (если скрипты объявлены).
+- **Deploy to GitHub Pages** (`.github/workflows/deploy.yml`) — при пуше в `main` публикует статику из корня репозитория (`index.html`). Для публикации нужно включить Pages в настройках репозитория с источником «GitHub Actions».
